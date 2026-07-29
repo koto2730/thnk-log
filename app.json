@@ -1,15 +1,18 @@
 {
   "expo": {
-    "name": "thnklog-scaffold",
-    "slug": "thnklog-scaffold",
+    "name": "thnk-log",
+    "slug": "thnk-log",
     "version": "1.0.0",
+    "scheme": "thnklog",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "ios": {
+      "bundleIdentifier": "com.thnklog",
       "supportsTablet": true
     },
     "android": {
+      "package": "com.thnklog",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -20,6 +23,24 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-sqlite",
+      "expo-sharing",
+      "expo-localization",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "QRコードを読み取るために、カメラ使用の許可をしてください。",
+          "microphonePermission": "カメラ機能では使用しません。",
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "./plugins/withAndroidNdkVersion",
+        "29.0.14033849"
+      ],
+      "expo-secure-store"
+    ]
   }
 }

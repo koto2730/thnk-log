@@ -1,20 +1,38 @@
+import React from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { PaperProvider } from 'react-native-paper';
+import { NavigationContainer } from '@react-navigation/native';
+import { SQLiteProvider } from 'expo-sqlite';
+import { I18nextProvider } from 'react-i18next';
+import i18n from './src/i18n';
+import { migrateDbIfNeeded, DATABASE_NAME } from './src/db/schema';
+import { useAppTheme } from './src/theme';
+import RootNavigator from './src/navigation/RootNavigator';
 
-export default function App() {
+function ThemedApp() {
+  const { paperTheme, navigationTheme, isDark } = useAppTheme();
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <PaperProvider theme={paperTheme}>
+      <NavigationContainer theme={navigationTheme}>
+        <RootNavigator />
+        <StatusBar style={isDark ? 'light' : 'dark'} />
+      </NavigationContainer>
+    </PaperProvider>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+export default function App() {
+  return (
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <SafeAreaProvider>
+        <I18nextProvider i18n={i18n}>
+          <SQLiteProvider databaseName={DATABASE_NAME} onInit={migrateDbIfNeeded}>
+            <ThemedApp />
+          </SQLiteProvider>
+        </I18nextProvider>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
+  );
+}

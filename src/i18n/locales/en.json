@@ -1,0 +1,83 @@
+{
+  "nav": {
+    "homeTitle": "thnk-log",
+    "otherTitle": "Other",
+    "home": "Home",
+    "input": "New Memo",
+    "edit": "Edit",
+    "qrCode": "QR Code",
+    "about": "Other",
+    "qrCamera": "Scan QR Code",
+    "import": "Import DB",
+    "importLegacy": "Migrate from old app",
+    "aiSettings": "AI settings",
+    "aiAssist": "Create memo with AI"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "ok": "Yes",
+    "close": "Close",
+    "confirm": "Confirm"
+  },
+  "home": {
+    "searchPlaceholder": "Search",
+    "clear": "Clear",
+    "empty": "No memos yet",
+    "sortAsc": "Due date ascending",
+    "sortDesc": "Due date descending"
+  },
+  "input": {
+    "placeholder": "Jot down what's on your mind...",
+    "dueDate": "Due date"
+  },
+  "edit": {
+    "deleteConfirmTitle": "Delete this memo?",
+    "deleteConfirmMessage": "This cannot be undone."
+  },
+  "qrCamera": {
+    "permissionDenied": "Camera access is not granted.",
+    "confirmTitle": "Add this memo?",
+    "confirmMessage": "The scanned text is shown below."
+  },
+  "about": {
+    "appDescription": "The successor to Thinking Memo., which will be discontinued.",
+    "vacuum": "Optimize database",
+    "vacuumDone": "The memo database has been optimized.",
+    "exportCsv": "Export DB",
+    "exportConfirmTitle": "Export now?",
+    "exportDone": "Export complete.",
+    "importCsv": "Import DB",
+    "importLegacyCsv": "Migrate from old app",
+    "memoCount": "{{count}} memos",
+    "license": "thnk-log (ThinkingMemo2.)\nCopyright(c) 2026 ICTG-Labo. MIT License"
+  },
+  "import": {
+    "pasteHere": "Paste the exported CSV text here",
+    "skipHeader": "Skip the first line (header)",
+    "importButton": "Import",
+    "done": "Imported {{count}} memos."
+  },
+  "ai": {
+    "provider": "AI provider",
+    "apiKey": "API key",
+    "model": "Model name",
+    "testConnection": "Test connection",
+    "testSuccess": "Connection succeeded.",
+    "testFailed": "Connection failed",
+    "saved": "Settings saved.",
+    "modePolish": "Polish",
+    "modeGenerate": "Generate",
+    "draftLabel": "Rough draft",
+    "instructionLabel": "Theme / instruction",
+    "instructionPlaceholder": "e.g. packing list for a trip",
+    "count": "Count",
+    "polishButton": "Polish with AI",
+    "generateButton": "Generate with AI",
+    "adopt": "Adopt",
+    "notConfiguredTitle": "AI is not set up yet",
+    "notConfiguredMessage": "Go to Other → AI settings to choose a provider and enter an API key and model name.",
+    "error": "Something went wrong with the AI request"
+  }
+}

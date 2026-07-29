@@ -1,0 +1,83 @@
+{
+  "nav": {
+    "homeTitle": "thnk-log",
+    "otherTitle": "その他",
+    "home": "一覧",
+    "input": "新規メモ",
+    "edit": "編集",
+    "qrCode": "QRコード",
+    "about": "その他",
+    "qrCamera": "QRコード読取",
+    "import": "DBのインポート",
+    "importLegacy": "旧アプリからの移行",
+    "aiSettings": "AI設定",
+    "aiAssist": "AIでメモ作成"
+  },
+  "common": {
+    "save": "保存",
+    "cancel": "キャンセル",
+    "delete": "削除",
+    "ok": "はい",
+    "close": "閉じる",
+    "confirm": "確認"
+  },
+  "home": {
+    "searchPlaceholder": "検索",
+    "clear": "クリア",
+    "empty": "メモがありません",
+    "sortAsc": "期限日 昇順",
+    "sortDesc": "期限日 降順"
+  },
+  "input": {
+    "placeholder": "思いついたことをメモ...",
+    "dueDate": "期限日"
+  },
+  "edit": {
+    "deleteConfirmTitle": "削除してよろしいですか？",
+    "deleteConfirmMessage": "元に戻せません。"
+  },
+  "qrCamera": {
+    "permissionDenied": "カメラへのアクセスが許可されていません。",
+    "confirmTitle": "登録しますか？",
+    "confirmMessage": "認識した文字列は以下になります。"
+  },
+  "about": {
+    "appDescription": "公開終了予定の Thinking Memo. の後継アプリです。",
+    "vacuum": "DBの整理",
+    "vacuumDone": "メモデータベースを最適化しました。",
+    "exportCsv": "DBのエクスポート",
+    "exportConfirmTitle": "エクスポートしますか？",
+    "exportDone": "エクスポートが完了しました。",
+    "importCsv": "DBのインポート",
+    "importLegacyCsv": "旧アプリからの移行インポート",
+    "memoCount": "メモ件数: {{count}}件",
+    "license": "thnk-log (ThinkingMemo2.)\nCopyright(c) 2026 ICTG-Labo. MIT License"
+  },
+  "import": {
+    "pasteHere": "エクスポートしたCSVテキストを貼り付けてください",
+    "skipHeader": "1行目はヘッダーなので取り込まない",
+    "importButton": "取込",
+    "done": "{{count}}件取り込みました。"
+  },
+  "ai": {
+    "provider": "AIプロバイダ",
+    "apiKey": "APIキー",
+    "model": "モデル名",
+    "testConnection": "接続テスト",
+    "testSuccess": "接続に成功しました。",
+    "testFailed": "接続に失敗しました",
+    "saved": "設定を保存しました。",
+    "modePolish": "清書き",
+    "modeGenerate": "作成",
+    "draftLabel": "雑なメモ書き",
+    "instructionLabel": "テーマ・指示",
+    "instructionPlaceholder": "例: 旅行の持ち物リストについて",
+    "count": "件数",
+    "polishButton": "AIで整形する",
+    "generateButton": "AIで生成する",
+    "adopt": "採用する",
+    "notConfiguredTitle": "AI設定が未完了です",
+    "notConfiguredMessage": "「その他」→「AI設定」からAPIプロバイダとAPIキー・モデル名を設定してください。",
+    "error": "AI処理でエラーが発生しました"
+  }
+}
