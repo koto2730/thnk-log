@@ -40,7 +40,8 @@
         "./plugins/withAndroidNdkVersion",
         "29.0.14033849"
       ],
-      "expo-secure-store"
+      "expo-secure-store",
+      "./plugins/withAndroidReleaseSigning"
     ]
   }
 }

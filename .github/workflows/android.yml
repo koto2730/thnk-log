@@ -1,0 +1,82 @@
+name: Android
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Generate native Android project
+        run: npx expo prebuild --platform android
+
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('android/gradle/wrapper/gradle-wrapper.properties') }}
+
+      - name: Install required Android SDK components
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install \
+            "platforms;android-36" "build-tools;36.0.0" "ndk;29.0.14033849"
+
+      # Runs on every PR targeting main, as a pre-merge build check. Unsigned — the
+      # branch protection rule on main requires this PR to exist, not that this specific
+      # job succeeds, so treat this as a safety net rather than a hard merge gate.
+      - name: Build debug APK (PR check)
+        if: github.event_name == 'pull_request'
+        working-directory: android
+        run: ./gradlew assembleDebug
+
+      # Runs after a PR merges (push to main): produces the real signed artifacts.
+      - name: Decode release keystore
+        if: github.event_name == 'push'
+        run: echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > android/app/release.keystore
+
+      - name: Build signed release APK + AAB
+        if: github.event_name == 'push'
+        working-directory: android
+        run: |
+          ./gradlew assembleRelease bundleRelease \
+            -PMYAPP_RELEASE_STORE_FILE=release.keystore \
+            -PMYAPP_RELEASE_STORE_PASSWORD="${{ secrets.ANDROID_KEYSTORE_PASSWORD }}" \
+            -PMYAPP_RELEASE_KEY_ALIAS="${{ secrets.ANDROID_KEY_ALIAS }}" \
+            -PMYAPP_RELEASE_KEY_PASSWORD="${{ secrets.ANDROID_KEY_PASSWORD }}"
+
+      - name: Upload release APK
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@v4
+        with:
+          name: thnk-log-release-apk
+          path: android/app/build/outputs/apk/release/app-release.apk
+
+      - name: Upload release AAB
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@v4
+        with:
+          name: thnk-log-release-aab
+          path: android/app/build/outputs/bundle/release/app-release.aab
