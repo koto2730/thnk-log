@@ -2,7 +2,7 @@
   "expo": {
     "name": "thnk-log",
     "slug": "thnk-log",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "scheme": "thnklog",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -13,6 +13,7 @@
     },
     "android": {
       "package": "com.thnklog",
+      "versionCode": 2,
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
