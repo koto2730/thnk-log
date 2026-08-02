@@ -41,7 +41,15 @@
         "29.0.14033849"
       ],
       "expo-secure-store",
-      "./plugins/withAndroidReleaseSigning"
+      "./plugins/withAndroidReleaseSigning",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#06E006",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200
+        }
+      ]
     ]
   }
 }
